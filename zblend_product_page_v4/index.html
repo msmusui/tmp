@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101410">
+<meta name="description" content="TriPlanar Z-Blend Surface Shader — 雪、苔、草、土埃を地形の傾斜と高さに沿って自然にブレンドする環境アート向けシェーダー。">
+<title>Z-BLEND — Surface Shader | NorthSlope Tools</title>
+<link rel="preload" as="image" href="hero.webp">
+<style>
+:root{color-scheme:dark;--bg:#101410;--surface:#181d17;--surface2:#20261e;--line:#384036;--muted:#a7b0a3;--text:#eff2e9;--accent:#c4ed6b;--dark:#171f0f;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Inter,"Helvetica Neue",Arial,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);font-size:15px;line-height:1.65}button,a,input{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}img{display:block;max-width:100%}button{cursor:pointer}h1,h2,h3,p,figure{margin:0}[hidden]{display:none!important}.wrap{width:min(1260px,calc(100% - 72px));margin:auto}.mono{font:500 11px/1.4 var(--mono);letter-spacing:.10em;text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font:600 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:19px}.eyebrow:before{content:"";width:18px;height:1px;background:currentColor}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.skip{position:absolute;top:-80px;left:20px;z-index:100;background:var(--accent);color:var(--dark);padding:10px 16px}.skip:focus{top:10px}
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(18px);background:rgba(16,20,16,.92);border-bottom:1px solid var(--line)}.header-inner{height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;line-height:1.1;min-width:max-content}.brandmark{width:31px;height:31px;position:relative;border:1px solid #c6deaa;overflow:hidden;transform:rotate(-2deg)}.brandmark:before,.brandmark:after{content:"";width:24px;height:20px;border-top:2px solid #d4e5bd;border-left:2px solid #d4e5bd;transform:rotate(45deg);position:absolute;left:2px;top:12px}.brandmark:after{top:19px;left:9px;border-color:var(--accent)}.brand b{display:block;font-size:13px;letter-spacing:.12em;line-height:1.3}.brand small{display:block;color:var(--muted);font:10px/1.3 var(--mono);letter-spacing:.12em}.nav{display:flex;align-items:center;gap:31px;color:var(--muted);font-size:13px}.nav a:hover{color:var(--accent)}.header-cta{font-weight:700;font-size:12px;white-space:nowrap;padding:9px 16px;border:1px solid #64714f;transition:background .2s,color .2s}.header-cta:hover{background:var(--accent);color:var(--dark);border-color:var(--accent)}
+.hero{position:relative;min-height:660px;isolation:isolate;display:flex;align-items:end;overflow:hidden;background:#182319;border-bottom:1px solid var(--line)}.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 51%;z-index:-2}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,18,14,.94) 0%,rgba(13,18,14,.86) 19%,rgba(13,18,14,.54) 42%,rgba(13,18,14,.06) 80%),linear-gradient(0deg,rgba(13,18,14,.78),transparent 40%)}.hero-inner{display:flex;flex-direction:column;align-items:flex-start;padding:90px 0 55px}.hero-tag{display:flex;align-items:center;gap:9px;color:#e2ebd7;font:600 11px/1.4 var(--mono);letter-spacing:.1em;margin-bottom:22px}.hero-tag span{display:inline-block;background:var(--accent);width:8px;height:8px;transform:rotate(45deg)}.hero h1{font-size:clamp(53px,8vw,114px);line-height:.87;font-weight:850;letter-spacing:-.078em;text-shadow:0 1px 30px rgba(0,0,0,.14);max-width:830px}.hero h1 .subline{font-size:clamp(26px,4vw,56px);font-weight:500;letter-spacing:-.06em;line-height:1.1;display:block;margin-top:13px;color:#f0f3ea}.hero-jp{font-size:clamp(20px,2.3vw,29px);font-weight:700;letter-spacing:.035em;margin-top:32px}.hero-desc{color:#e2e8da;max-width:500px;font-size:15px;margin-top:12px;line-height:1.85;text-wrap:pretty}.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:27px}.primary,.secondary{min-height:51px;padding:13px 23px;display:inline-flex;gap:18px;align-items:center;justify-content:center;font-weight:750;font-size:14px;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s}.primary{background:var(--accent);color:#1a2211}.primary:hover{background:#d8ff97;transform:translateY(-2px)}.secondary{border-color:#a4afa085;color:var(--text);background:#151b156b}.secondary:hover{border-color:#e6eddb;background:#202b20}.arr{font-family:Arial;font-size:19px;line-height:1}.hero-bottom{position:absolute;right:36px;bottom:25px;background:#11170fba;padding:7px 10px;color:#dfe7d7;font:10px/1.5 var(--mono);letter-spacing:.045em;border:1px solid #c8d1bf32}.meta-band{background:#161c16;border-bottom:1px solid var(--line)}.meta-inner{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}.meta-item{padding:3px 25px;border-right:1px solid var(--line)}.meta-item:first-child{padding-left:0}.meta-item:last-child{border-right:0}.meta-item b{display:block;font-size:15px;letter-spacing:.02em}.meta-item span{font-size:11px;color:var(--muted)}
+section.content{padding:90px 0}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:35px;margin-bottom:30px}.section-head>div{max-width:700px}.section-head h2,.big-title{font-size:clamp(29px,4.1vw,51px);letter-spacing:-.055em;line-height:1.16;font-weight:750;text-wrap:balance}.section-head p{max-width:400px;line-height:1.8;font-size:14px;color:var(--muted)}.section-head .eyebrow{margin-bottom:14px}
+.study-frame{border:1px solid var(--line);background:#191b18;position:relative}.study-frame img{width:100%;aspect-ratio:16/9;object-fit:cover}.study-caption{position:absolute;top:17px;left:17px;font:10px/1.4 var(--mono);letter-spacing:.08em;color:#f1f3ed;background:#161916b8;padding:6px 9px}.material-labels{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-top:0}.material-labels>div{padding:19px 23px;border-right:1px solid var(--line)}.material-labels>div:last-child{border-right:0}.label-top{display:flex;align-items:center;gap:10px;font-weight:750;font-size:17px}.swatch{display:block;width:13px;height:13px;border-radius:50%;flex:none}.material-labels p{font-size:13px;color:var(--muted);margin-top:6px}.caption-line{display:flex;justify-content:space-between;gap:20px;margin-top:12px;color:var(--muted);font-size:11px}
+#preview{border-top:1px solid var(--line);background:#151b15}.gallery-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px}.gallery-main,.comparison-card{min-width:0}.gallery-frame{position:relative;background:#1e251c;border:1px solid var(--line);overflow:hidden}.gallery-frame img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#1b211b}.image-toolbar{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:#20271f;border-top:1px solid var(--line);gap:10px}.image-toolbar b{font-size:13px}.image-toolbar .mono{color:var(--muted);font-size:10px}.toolbuttons{display:flex;gap:7px}.icon-button{display:grid;place-items:center;min-width:32px;height:32px;background:transparent;border:1px solid #586151;font-size:19px;font-weight:400;line-height:1;transition:background .2s}.icon-button:hover{background:var(--accent);color:var(--dark);border-color:var(--accent)}.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:9px}.thumb{border:1px solid var(--line);background:#1c231c;padding:0;min-width:0;text-align:left;transition:border-color .15s}.thumb[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}.thumb:hover{border-color:#d0e1b9}.thumb img{width:100%;aspect-ratio:16/10;object-fit:cover}.thumb span{display:block;font-size:10px;color:var(--muted);line-height:1.3;padding:7px 5px;white-space:normal;overflow-wrap:anywhere}.thumb[aria-pressed="true"] span{color:var(--accent)}.comparison-card{border:1px solid var(--line);padding:19px;background:#1a211a;align-self:start}.comparison-card h3{font-size:19px;letter-spacing:-.025em;margin-bottom:5px}.comparison-card>p{font-size:12px;color:var(--muted);margin-bottom:15px}.comparison{position:relative;aspect-ratio:16/9;overflow:hidden;background:#242d25;--split:50%}.comparison img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.comparison .compare-fore{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.comparison:after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;transform:translateX(-50%);pointer-events:none}.compare-handle{position:absolute;top:50%;left:var(--split);transform:translate(-50%,-50%);z-index:2;display:grid;place-items:center;background:white;color:#141c14;width:35px;height:35px;border-radius:50%;font-weight:800;box-shadow:0 2px 10px #0006;pointer-events:none}.compare-label{position:absolute;top:8px;background:#0b120dbb;color:#fff;z-index:2;padding:4px 6px;font:10px/1.3 var(--mono);pointer-events:none}.compare-label.left{left:8px}.compare-label.right{right:8px}.comparison input{position:absolute;inset:0;opacity:0;width:100%;height:100%;z-index:3;margin:0;cursor:ew-resize}.comparison:focus-within{outline:2px solid var(--accent);outline-offset:4px}.slider-line{display:flex;align-items:center;gap:10px;font:11px/1.3 var(--mono);color:var(--muted);margin-top:13px}.slider-line input{width:100%;accent-color:var(--accent);cursor:ew-resize}.slider-line output{min-width:35px;text-align:right;color:var(--text)}.technical-note{font-size:11px;color:var(--muted);margin-top:12px}
+#features{border-top:1px solid var(--line)}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}.feature{padding:25px 24px 29px;border-right:1px solid var(--line);background:#141a14;min-height:230px}.feature:last-child{border-right:0}.feature-symbol{font-family:var(--mono);font-weight:600;font-size:28px;line-height:1;letter-spacing:-.07em;color:var(--accent);margin:3px 0 29px}.feature h3{font-size:18px;line-height:1.3;letter-spacing:-.035em;margin-bottom:9px}.feature p{font-size:13px;line-height:1.8;color:var(--muted)}.workflow{margin-top:27px;display:grid;grid-template-columns:1fr 1.05fr;background:#1b221b;border:1px solid var(--line)}.workflow-text{padding:32px}.workflow h3{font-size:22px;letter-spacing:-.03em;margin-bottom:9px}.workflow p{font-size:13px;line-height:1.8;color:var(--muted)}.steps{list-style:none;margin:24px 0 0;padding:0}.steps li{display:flex;align-items:baseline;gap:14px;font-size:13px;padding:8px 0;border-top:1px solid #3a4438}.steps b{color:var(--accent);font:12px var(--mono)}.codebox{background:#101610;border-left:1px solid var(--line);min-width:0;padding:26px;display:flex;flex-direction:column;justify-content:center}.code-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:11px var(--mono);margin-bottom:15px}.copy{background:transparent;padding:5px 9px;border:1px solid #485445;font:11px var(--mono)}.copy:hover{color:var(--accent);border-color:var(--accent)}pre{margin:0;font:clamp(10px,1vw,12px)/1.9 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#d6e5ce}pre .comment{color:#84947d}pre .keyword{color:var(--accent)}.copy-status{height:18px;font-size:11px;margin-top:6px;color:var(--accent)}
+.details{background:#171e17;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}.spec-grid h3{font-size:19px;margin-bottom:17px}.spec-table{width:100%;border-spacing:0;border-top:1px solid var(--line);font-size:13px}.spec-table th,.spec-table td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:15px 9px 15px 0}.spec-table th{width:33%;font-weight:500;color:var(--muted)}.spec-table td{color:var(--text);line-height:1.7}.faq{margin-top:51px;max-width:900px}.faq h3{font-size:22px;margin-bottom:13px}.faq details{border-top:1px solid var(--line)}.faq details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;padding:19px 34px 19px 0;font-size:14px;font-weight:650;position:relative}summary::-webkit-details-marker{display:none}summary:after{content:"+";position:absolute;right:4px;color:var(--accent);font-size:21px;font-weight:400;top:15px}details[open] summary:after{content:"−"}.faq details p{font-size:13px;max-width:790px;line-height:1.85;color:var(--muted);padding:0 30px 18px 0}
+.purchase{padding:85px 0 95px}.buy-panel{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;padding:38px;border:1px solid #54654c;background:#20281d}.buy-panel .big-title{font-size:clamp(29px,4vw,44px)}.buy-panel p{color:#c5cebf;font-size:14px;margin-top:12px;max-width:600px}.buy-list{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:23px;color:#d4e1c9;font-size:12px}.buy-list span:before{content:"✓";margin-right:7px;color:var(--accent)}.buy-price{border-left:1px solid #52614d;padding-left:34px;display:flex;flex-direction:column;justify-content:center}.price-label{color:var(--muted);font-size:12px}.price{font-size:54px;font-weight:780;line-height:1.1;letter-spacing:-.045em;margin:8px 0}.price small{font-size:24px;vertical-align:5px;margin-right:5px;font-weight:500}.price-note{font-size:12px;color:#c5cebf!important;margin-top:0!important}.buy-price button{align-self:start;margin-top:22px}.sample-notice{font-size:11px;color:var(--muted);line-height:1.7;margin-top:15px}
+footer{background:#0c100c;border-top:1px solid var(--line)}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:27px 0}.footer-inner .brandmark{scale:.8;transform-origin:left center}.footer-inner .brand{gap:3px}.footer-inner p{font-size:11px;color:var(--muted);text-align:center}.footer-links{display:flex;gap:18px;font-size:12px;color:var(--muted)}.footer-links a:hover{color:var(--accent)}
+dialog{color:var(--text);background:#1a211a;border:1px solid #65745c;padding:0;max-height:94vh;max-width:calc(100% - 24px);box-shadow:0 20px 80px #0009}dialog::backdrop{background:#000c;backdrop-filter:blur(5px)}.lightbox{width:min(1120px,94vw)}.lightbox img{width:100%;max-height:75vh;object-fit:contain;background:#111811}.lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 16px}.lightbox-bar b{font-size:13px}.dialog-info{width:min(520px,93vw);padding:30px}.dialog-info .close-x{float:right}.dialog-info h2{margin-top:24px;font-size:25px;line-height:1.35}.dialog-info p{color:var(--muted);font-size:14px;margin:12px 0 23px}
+@media(max-width:980px){.wrap{width:calc(100% - 44px)}.nav{gap:18px}.hero{min-height:610px}.hero-inner{padding-top:75px}.gallery-grid{grid-template-columns:1fr}.comparison-card{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.comparison-card h3,.comparison-card>p,.slider-line,.technical-note{grid-column:1}.comparison{grid-column:2;grid-row:1/5}.feature-grid{grid-template-columns:repeat(2,1fr)}.feature:nth-child(2){border-right:0}.feature:nth-child(-n+2){border-bottom:1px solid var(--line)}.spec-grid{gap:25px}.hero-bottom{right:22px}.hero h1{font-size:clamp(55px,10vw,100px)}}
+@media(max-width:640px){html{scroll-padding-top:68px}.wrap{width:calc(100% - 32px)}.header-inner{height:60px;gap:10px}.brand b{font-size:11px}.brand small{font-size:9px}.brandmark{width:26px;height:26px}.nav{display:none}.header-cta{font-size:11px;padding:9px 11px}.hero{min-height:640px;align-items:end}.hero-art{object-position:66% 50%}.hero:before{background:linear-gradient(0deg,#0d120ef5 0%,#0d120edb 39%,#0d120e44 72%,#0d120e13 100%)}.hero-inner{padding:140px 0 64px}.hero-tag{font-size:10px;margin-bottom:18px}.hero h1{font-size:clamp(55px,15vw,88px);letter-spacing:-.07em}.hero h1 .subline{font-size:clamp(28px,7.6vw,45px)}.hero-jp{font-size:21px;margin-top:22px}.hero-desc{font-size:13px;line-height:1.8;max-width:470px}.hero-actions{width:100%;margin-top:21px;gap:8px;flex-wrap:nowrap}.primary,.secondary{padding:12px 13px;font-size:12px;min-height:47px;gap:11px}.hero-bottom{right:16px;bottom:13px;font-size:9px}.meta-inner{padding:14px 0;grid-template-columns:repeat(3,minmax(0,1fr))}.meta-item{padding:3px 10px}.meta-item b{font-size:11px;line-height:1.35;overflow-wrap:anywhere}.meta-item span{display:block;font-size:10px;line-height:1.35;margin-top:5px}section.content{padding:55px 0}.section-head{display:block;margin-bottom:20px}.section-head h2{font-size:29px;line-height:1.25}.section-head p{margin-top:13px;font-size:13px}.eyebrow{font-size:10px;margin-bottom:13px}.study-caption{top:7px;left:7px;font-size:8px;padding:4px 6px}.material-labels>div{padding:12px 8px}.label-top{font-size:12px;gap:6px}.swatch{width:9px;height:9px}.material-labels p{font-size:10px;line-height:1.5}.caption-line{display:block;font-size:10px;line-height:1.55}.caption-line span{display:block}.gallery-grid{gap:23px}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.thumb img{aspect-ratio:16/9}.thumb span{font-size:11px;padding:8px}.comparison-card{display:block;padding:15px}.comparison-card h3{font-size:17px}.feature{padding:18px 14px;min-height:0}.feature-symbol{font-size:24px;margin-bottom:19px}.feature h3{font-size:15px}.feature p{font-size:12px;line-height:1.7}.workflow{grid-template-columns:1fr;margin-top:17px}.workflow-text{padding:23px 18px}.codebox{border-left:0;border-top:1px solid var(--line);padding:20px 17px}.spec-grid{grid-template-columns:1fr;gap:32px}.spec-grid h3{font-size:18px}.spec-table{font-size:12px}.spec-table th,.spec-table td{padding:12px 8px 12px 0}.faq{margin-top:34px}.purchase{padding:55px 0}.buy-panel{grid-template-columns:1fr;padding:25px 19px;gap:24px}.buy-price{border-left:0;border-top:1px solid #52614d;padding-left:0;padding-top:24px}.price{font-size:48px}.footer-inner{flex-wrap:wrap;padding:22px 0;gap:17px}.footer-inner p{order:3;text-align:left;width:100%}.footer-links{font-size:11px;gap:11px}.dialog-info{padding:23px}.lightbox-bar{padding:10px;gap:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="wrap header-inner">
+<a class="brand" href="#top" aria-label="NorthSlope Tools トップ"><span class="brandmark" aria-hidden="true"></span><span><b>NORTHSLOPE</b><small>ENVIRONMENT TOOLS</small></span></a>
+<nav class="nav" aria-label="ページ内ナビゲーション"><a href="#materials">Material study</a><a href="#preview">Preview</a><a href="#features">Features</a><a href="#specs">Specifications</a></nav>
+<a class="header-cta" href="#purchase">価格・購入情報 <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<section class="hero" id="top">
+<img class="hero-art" src="hero.webp" alt="雪と苔が岩の上面に重なった山岳地形のコンセプトイメージ" width="1600" height="900" fetchpriority="high">
+<div class="wrap hero-inner"><div class="hero-tag"><span aria-hidden="true"></span> TRIPLANAR / ENVIRONMENT SHADER</div>
+<h1>Z-BLEND<span class="subline">SURFACE SHADER</span></h1>
+<p class="hero-jp">岩肌を、季節で着替える。</p>
+<p class="hero-desc">雪、苔、草、土埃。地形の傾斜と高さに沿って自然に積もるマテリアルを、一つのシェーダーでコントロール。環境アートのルック開発を、もっと直感的に。</p>
+<div class="hero-actions"><a class="primary" href="#preview">レンダーを見る <span class="arr" aria-hidden="true">↘</span></a><a class="secondary" href="#purchase">製品・価格情報 <span class="arr" aria-hidden="true">→</span></a></div>
+</div>
+<div class="hero-bottom">CONCEPT VISUAL / AI GENERATED</div>
+</section>
+<div class="meta-band"><div class="wrap meta-inner">
+<div class="meta-item"><b>Z+ Accumulation</b><span>上面方向へのブレンド</span></div>
+<div class="meta-item"><b>World-space Triplanar</b><span>ワールド空間でテクスチャ投影</span></div>
+<div class="meta-item"><b>Environment Lookdev</b><span>環境制作・ルック開発</span></div>
+</div></div>
+<section class="content" id="materials"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Material study</div><h2>ひとつの岩から、異なる景色へ。</h2></div><p>同じベースマテリアルにレイヤーを重ね、積雪や湿潤、乾いた地表の表現を作り分ける。</p></div>
+<figure><div class="study-frame"><img src="materials.webp" width="1600" height="900" loading="lazy" alt="雪・苔・乾いた草と土埃の異なる素材をまとった3種の岩のコンセプトイメージ"><div class="study-caption">MATERIAL CONCEPT / AI GENERATED</div></div>
+<figcaption class="material-labels"><div><div class="label-top"><i class="swatch" style="background:#e5edf0"></i> Snow</div><p>上面に積もる雪</p></div><div><div class="label-top"><i class="swatch" style="background:#94bf37"></i> Moss</div><p>湿度と窪みに宿る苔</p></div><div><div class="label-top"><i class="swatch" style="background:#bd9b60"></i> Grass / Dust</div><p>乾いた地表を覆う草と土埃</p></div></figcaption></figure>
+<div class="caption-line"><span>表現の方向性を示す生成コンセプト画像です。実際のレンダーは下のギャラリーを参照してください。</span><span class="mono">SNOW · MOSS · GRASS · DUST</span></div>
+</div></section>
+<section class="content" id="preview"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Viewport renders</div><h2>レンダーで見る、Z-Blend。</h2></div><p>旧製品ページに掲載していたビューポート画像を収録。横方向の崖面と上向きの面のレイヤーの違いを確認できます。</p></div>
+<div class="gallery-grid">
+<div class="gallery-main">
+<div class="gallery-frame">
+<img id="mainShot" src="../zblend_product_page_v3/preview_01.png" alt="Reference — ビューポート画像" width="1600" height="900" loading="lazy">
+<div class="image-toolbar"><div><div class="mono" id="shotCounter">01 / 06</div><b id="shotTitle">Reference</b></div><div class="toolbuttons"><button class="icon-button" id="prev" aria-label="前の画像">‹</button><button class="icon-button" id="next" aria-label="次の画像">›</button><button class="icon-button" id="expand" aria-label="画像を拡大">⤢</button></div></div></div>
+<div class="thumbs" aria-label="レンダー画像を選択">
+<button class="thumb" data-index="0" aria-pressed="true"><img src="../zblend_product_page_v3/preview_01.png" loading="lazy" alt=""><span>Reference</span></button>
+<button class="thumb" data-index="1" aria-pressed="false"><img src="../zblend_product_page_v3/preview_02.png" loading="lazy" alt=""><span>Snow</span></button>
+<button class="thumb" data-index="2" aria-pressed="false"><img src="../zblend_product_page_v3/preview_03.png" loading="lazy" alt=""><span>Grass + Dust</span></button>
+<button class="thumb" data-index="3" aria-pressed="false"><img src="../zblend_product_page_v3/preview_04.png" loading="lazy" alt=""><span>Moss</span></button>
+<button class="thumb" data-index="4" aria-pressed="false"><img src="../zblend_product_page_v3/preview_05.png" loading="lazy" alt=""><span>Layer Debug</span></button>
+<button class="thumb" data-index="5" aria-pressed="false"><img src="../zblend_product_page_v3/preview_06.png" loading="lazy" alt=""><span>Mobile Preview</span></button>
+</div>
+</div>
+<div class="comparison-card">
+<h3>雪とベースを比較</h3><p>スライダーを動かして、上面への積雪表現を見比べます。</p>
+<div class="comparison" id="comparison">
+<img src="../zblend_product_page_v3/preview_02.png" alt="積雪のレンダー" loading="lazy">
+<img class="compare-fore" src="../zblend_product_page_v3/preview_01.png" alt="ベースのレンダー" loading="lazy">
+<span class="compare-label left">REFERENCE</span><span class="compare-label right">SNOW</span><span class="compare-handle" aria-hidden="true">↔</span>
+<input id="compareOverlay" type="range" min="0" max="100" value="50" aria-label="画像比較の境界位置">
+</div>
+<div class="slider-line"><span>0%</span><input id="compareRange" type="range" min="0" max="100" value="50" aria-label="比較表示の割合"><output id="compareVal">50%</output></div>
+<p class="technical-note">旧レンダー画像を重ねた比較表示です。シェーダーをリアルタイムに実行するものではありません。</p>
+</div>
+</div>
+</div></section>
+<section class="content" id="features"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Artist controls</div><h2>自然さを、アートディレクションする。</h2></div><p>プロシージャルなレイヤー制御を、アーティストが調整しやすいワークフローに。</p></div>
+<div class="feature-grid">
+<article class="feature"><div class="feature-symbol" aria-hidden="true">Z↑</div><h3>Z+ Accumulation</h3><p>法線と上方向の関係から積もりやすさを調整。崖の側面を残しながら、上向きの面を覆います。</p></article>
+<article class="feature"><div class="feature-symbol" aria-hidden="true">45°</div><h3>Slope &amp; Height</h3><p>傾斜と高さによるマスク制御で、雪線や堆積エリアを調整。地形全体の表情を作り分けます。</p></article>
+<article class="feature"><div class="feature-symbol" aria-hidden="true">XYZ</div><h3>Triplanar Projection</h3><p>ワールド空間の投影により、異なる向きのメッシュでもUVの継ぎ目を意識せずに制作。</p></article>
+<article class="feature"><div class="feature-symbol" aria-hidden="true">AO</div><h3>Noise &amp; Cavity</h3><p>ノイズによる境界のばらつきや、窪み・湿度に応じた表現で機械的なレイヤー境界を崩します。</p></article>
+</div>
+<div class="workflow"><div class="workflow-text"><h3>マテリアルを重ねる、3ステップ。</h3><p>ベースの岩を選び、上面へのレイヤーを追加し、地形に合わせて調整するシンプルなセットアップ。</p><ol class="steps"><li><b>01</b> ベースマテリアルを設定</li><li><b>02</b> 雪・苔・草などのレイヤーを指定</li><li><b>03</b> 傾斜・高さ・ノイズを調整</li></ol></div>
+<div class="codebox"><div class="code-head"><span>CONCEPT / MATERIAL MASK</span><button id="copy" class="copy" type="button">Copy</button></div><pre id="code"><span class="comment">// マスク制御の概念例（実装コードではありません）</span>
+<span class="keyword">float</span> up = saturate(dot(NormalWS, UpWS));
+<span class="keyword">float</span> slope = pow(up, Sharpness);
+<span class="keyword">float</span> height = smoothstep(MinZ, MaxZ, WorldZ);
+<span class="keyword">float</span> mask = saturate(slope * height * Noise);
+<span class="comment">// Blend base surface with the top layer.</span></pre><div class="copy-status" id="copyStatus" role="status"></div></div></div>
+</div></section>
+<section class="content details" id="specs"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Technical specifications</div><h2>製品仕様・収録内容</h2></div><p>旧販売サンプルに記載されていた仕様を整理しています。正式な対応環境・パッケージ内容は販売前に確認してください。</p></div>
+<div class="spec-grid">
+<div><h3>Shader specifications</h3><table class="spec-table"><tbody>
+<tr><th scope="row">対応エンジン</th><td>Unreal Engine 5.x / Unity HDRP・URP（旧サンプル仕様）</td></tr>
+<tr><th scope="row">投影方式</th><td>Triplanar + Z+ priority blending</td></tr>
+<tr><th scope="row">入力</th><td>Base Color / Normal / Roughness / AO</td></tr>
+<tr><th scope="row">マスク</th><td>Slope / Height / Cavity / AO / World Noise / Wind Drift</td></tr>
+<tr><th scope="row">品質設定</th><td>Low / Balanced / Cinematic</td></tr>
+</tbody></table></div>
+<div><h3>Package contents</h3><table class="spec-table"><tbody>
+<tr><th scope="row">マテリアル</th><td>1 Master Material / 6 Material Instances</td></tr>
+<tr><th scope="row">プリセット</th><td>Reference / Snow / Grass+Dust / Wet / Debug / Mobile</td></tr>
+<tr><th scope="row">デバッグ</th><td>Layer weights / Roughness / UV checker / Mask visualizer</td></tr>
+<tr><th scope="row">ガイド</th><td>QuickStart / Parameter reference</td></tr>
+<tr><th scope="row">バージョン</th><td>v1.4.0（旧サンプル記載）</td></tr>
+</tbody></table></div></div>
+<div class="faq"><h3>よくある質問</h3>
+<details><summary>雪を上向きの面だけに積もらせたい場合は？</summary><p>Z+方向のシャープネスと傾斜マスクを調整し、傾きが急な面での積雪レイヤーを抑える想定です。</p></details>
+<details><summary>岩の割れ目にも苔を生やせますか？</summary><p>窪みやAO、カーブチャー、湿度のマスクを組み合わせる設計です。実際の表現は入力マスクとパラメーターに依存します。</p></details>
+<details><summary>テクスチャの繰り返しはどう抑えますか？</summary><p>ワールド空間のノイズを広いスケールで混ぜ、マクロのレイヤー境界と細かいディテールを分けて調整します。</p></details>
+<details><summary>このページから購入できますか？</summary><p>このページは販売サイトのサンプルです。決済やダウンロードは接続されていません。正式な販売先、価格、ライセンスは未確定です。</p></details>
+</div></div></section>
+<section class="purchase" id="purchase"><div class="wrap">
+<div class="buy-panel"><div><div class="eyebrow">Z-Blend / Product information</div><h2 class="big-title">環境制作のための<br>マテリアルブレンドツール。</h2><p>積雪、苔、草、土埃のルック開発を一つのワークフローへ。</p><div class="buy-list"><span>Master Material</span><span>Material Instances</span><span>Debug Views</span><span>QuickStart</span></div></div>
+<div class="buy-price"><div class="price-label">参考価格（旧サンプル）</div><div class="price"><small>¥</small>4,980</div><p class="price-note">販売ページ・決済リンク未設定</p><button class="primary" id="buy">購入情報を確認 <span class="arr" aria-hidden="true">↗</span></button></div></div>
+<p class="sample-notice">このページはデザイン・販売導線のサンプルです。生成されたコンセプトビジュアルと既存のビューポート画像を明示的に区別しています。商品仕様・価格は旧サンプルに基づく参考情報で、購入・商品提供・対応エンジンや性能を保証するものではありません。</p>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brandmark" aria-hidden="true"></span><span><b>NORTHSLOPE</b><small>ENVIRONMENT TOOLS</small></span></a><p>Z-Blend Surface Shader · Product page concept</p><div class="footer-links"><a href="../zblend_product_page_v3/">旧ページ</a><a href="#top">ページ上部 ↑</a></div></div></footer>
+<dialog id="lightbox" class="lightbox" aria-label="レンダー画像の拡大表示"><img id="lightImg" alt=""><div class="lightbox-bar"><b id="lightTitle"></b><div class="toolbuttons"><button class="icon-button" id="lightPrev" aria-label="前の画像">‹</button><button class="icon-button" id="lightNext" aria-label="次の画像">›</button><button class="icon-button" id="lightClose" aria-label="拡大を閉じる">×</button></div></div></dialog>
+<dialog id="buyDialog" class="dialog-info" aria-labelledby="buyDialogTitle"><button id="buyClose" class="icon-button close-x" aria-label="閉じる">×</button><div class="eyebrow">Product page concept</div><h2 id="buyDialogTitle">販売リンクは未設定です。</h2><p>このページは販売ページのデザインサンプルです。実際の決済・ダウンロードは行われません。正式な販売先が決まり次第、ここから商品ページへ案内できる構成になっています。</p><button class="primary" id="buyOK">閉じる</button></dialog>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const titles = ["Reference","Snow Accumulation","Grass + Dust","Moss Variant","Layer Debug","Mobile Preview"];
+  const shots = titles.map((title,i)=>({title,src:"../zblend_product_page_v3/preview_0"+(i+1)+".png"}));
+  const thumbs = [...document.querySelectorAll(".thumb")];
+  let index = 0;
+  function select(i) {
+    index=(i+shots.length)%shots.length;
+    const shot=shots[index]; $("mainShot").src=shot.src; $("mainShot").alt=shot.title+" — ビューポート画像";
+    $("shotTitle").textContent=shot.title;
+    $("shotCounter").textContent=String(index+1).padStart(2,"0")+" / 06";
+    thumbs.forEach((b,n)=>b.setAttribute("aria-pressed",String(n===index)));
+    if($("lightbox").open){$("lightImg").src=shot.src;$("lightImg").alt=shot.title;$("lightTitle").textContent=shot.title;}
+  }
+  thumbs.forEach(b=>b.addEventListener("click",()=>select(Number(b.dataset.index))));
+  $("prev").addEventListener("click",()=>select(index-1));$("next").addEventListener("click",()=>select(index+1));
+  $("expand").addEventListener("click",()=>{$("lightbox").showModal();select(index);});
+  $("lightPrev").addEventListener("click",()=>select(index-1));$("lightNext").addEventListener("click",()=>select(index+1));
+  $("lightClose").addEventListener("click",()=>$("lightbox").close());
+  $("lightbox").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();select(index-1)}else if(e.key==="ArrowRight"){e.preventDefault();select(index+1)}});
+  $("lightbox").addEventListener("click",e=>{if(e.target===$("lightbox"))$("lightbox").close()});
+  function updateComparison(n){$("comparison").style.setProperty("--split",n+"%");$("compareRange").value=n;$("compareOverlay").value=n;$("compareVal").value=n+"%";}
+  ["compareRange","compareOverlay"].forEach(id=>$(id).addEventListener("input",e=>updateComparison(e.target.value)));
+  updateComparison(50);
+  $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("code").innerText);$("copyStatus").textContent="コピーしました。"}catch(e){$("copyStatus").textContent="コピーできません。テキストを選択してコピーしてください。"}});
+  $("buy").addEventListener("click",()=>$("buyDialog").showModal());["buyClose","buyOK"].forEach(id=>$(id).addEventListener("click",()=>$("buyDialog").close()));
+})();
+</script>
+</body>
+</html>
