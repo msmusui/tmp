@@ -41,7 +41,7 @@ dialog{color:var(--text);background:#1a211a;border:1px solid #65745c;padding:0;m
 <p class="hero-desc">雪、苔、草、土埃。地形の傾斜と高さに沿って自然に積もるマテリアルを、一つのシェーダーでコントロール。環境アートのルック開発を、もっと直感的に。</p>
 <div class="hero-actions"><a class="primary" href="#materials">レンダーを見る <span class="arr" aria-hidden="true">↘</span></a><a class="secondary" href="#purchase">製品・価格情報 <span class="arr" aria-hidden="true">→</span></a></div>
 </div>
-<div class="hero-bottom">ASSET LOOKDEV / AI GENERATED</div>
+
 </section>
 <div class="meta-band"><div class="wrap meta-inner">
 <div class="meta-item"><b>Z+ Accumulation</b><span>上面方向へのブレンド</span></div>
@@ -50,35 +50,35 @@ dialog{color:var(--text);background:#1a211a;border:1px solid #65745c;padding:0;m
 </div></div>
 <section class="content" id="materials"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">Environment lookdev</div><h2>岩を、ゲームの景色へ。</h2></div><p>岩の造形を活かしながら、雪と苔の重なりで山岳地形の表情を作る。AAAゲームの背景制作を想定したルック開発イメージ。</p></div>
-<figure><div class="study-frame"><img src="aaa_environment_gemini.webp" width="1344" height="756" loading="lazy" alt="雪と苔をまとった岩アセットを山岳環境に配置したAAAゲーム風の生成コンセプト画像"><div class="study-caption">ENVIRONMENT CONCEPT / AI GENERATED</div></div>
+<figure><div class="study-frame"><img src="aaa_environment_gemini.webp" width="1344" height="756" loading="lazy" alt="雪と苔をまとった岩アセットを山岳環境に配置したAAAゲーム風のコンセプト画像"></div>
 <figcaption class="material-labels"><div><div class="label-top"><i class="swatch" style="background:#92928c"></i> Rock</div><p>ベースとなる岩肌</p></div><div><div class="label-top"><i class="swatch" style="background:#e5edf0"></i> Snow</div><p>上面に積もる雪</p></div><div><div class="label-top"><i class="swatch" style="background:#8c963e"></i> Moss</div><p>低い棚や窪みに付く苔</p></div></figcaption></figure>
-<div class="caption-line"><span>Geminiで生成したコンセプト画像です。実際のビューポート画像は下のギャラリーをご覧ください。</span><span class="mono">ROCK · SNOW · MOSS</span></div>
+<div class="caption-line"><span>岩・雪・苔のマテリアルを使った山岳環境のルック開発イメージ。</span><span class="mono">ROCK · SNOW · MOSS</span></div>
 </div></section>
 <section class="content" id="preview"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Before / After</div><h2>レイヤーを、見比べる。</h2></div><p>ベースの岩に雪と苔を重ねたイメージを比較。既存のビューポート画像も合わせて確認できます。</p></div>
+<div class="section-head"><div><div class="eyebrow">Before / After</div><h2>レイヤーを、見比べる。</h2></div><p>岩に寄った異なるカメラアングルから、雪・苔・草・湿り気の質感や重なりを確認できます。</p></div>
 <div class="gallery-grid">
 <div class="comparison-card">
 <h3>雪・苔のブレンド比較</h3><p>スライダーを動かして、ベースの岩と雪・苔を重ねた状態を見比べます。</p>
 <div class="comparison" id="comparison">
-<img src="hero_gemini.webp" alt="After：雪と苔を重ねた岩の生成コンセプト画像" loading="lazy">
-<img class="compare-fore" src="compare_before_gemini.webp" alt="Before：雪と苔を外したベースの岩の生成コンセプト画像" loading="lazy">
+<img src="hero_gemini.webp" alt="After：雪と苔を重ねた岩のコンセプト画像" loading="lazy">
+<img class="compare-fore" src="compare_before_gemini.webp" alt="Before：雪と苔を外したベースの岩のコンセプト画像" loading="lazy">
 <span class="compare-label left">BEFORE</span><span class="compare-label right">AFTER</span><span class="compare-handle" aria-hidden="true">↔</span>
 <input id="compareOverlay" type="range" min="0" max="100" value="50" aria-label="画像比較の境界位置">
 </div>
 <div class="slider-line"><span>0%</span><input id="compareRange" type="range" min="0" max="100" value="50" aria-label="比較表示の割合"><output id="compareVal">50%</output></div>
-<p class="technical-note">AI生成によるルックの比較です。実機のシェーダー出力ではなく、画像間に微細な形状差があります。</p>
+<p class="technical-note">同じ構図のコンセプトイメージによる比較。画像間には微細な形状差があります。</p>
 </div>
-<div class="gallery-main"><h3 class="gallery-heading">既存のビューポート画像</h3>
+<div class="gallery-main"><h3 class="gallery-heading">マテリアルバリエーション</h3>
 <div class="gallery-frame">
-<img id="mainShot" src="../zblend_product_page_v3/preview_01.png" alt="Reference — ビューポート画像" width="1600" height="900" loading="lazy">
-<div class="image-toolbar"><div><div class="mono" id="shotCounter">01 / 06</div><b id="shotTitle">Reference</b></div><div class="toolbuttons"><button class="icon-button" id="prev" aria-label="前の画像">‹</button><button class="icon-button" id="next" aria-label="次の画像">›</button><button class="icon-button" id="expand" aria-label="画像を拡大">⤢</button></div></div></div>
-<div class="thumbs" aria-label="レンダー画像を選択">
-<button class="thumb" data-index="0" aria-pressed="true"><img src="../zblend_product_page_v3/preview_01.png" loading="lazy" alt=""><span>Reference</span></button>
-<button class="thumb" data-index="1" aria-pressed="false"><img src="../zblend_product_page_v3/preview_02.png" loading="lazy" alt=""><span>Snow</span></button>
-<button class="thumb" data-index="2" aria-pressed="false"><img src="../zblend_product_page_v3/preview_03.png" loading="lazy" alt=""><span>Grass + Dust</span></button>
-<button class="thumb" data-index="3" aria-pressed="false"><img src="../zblend_product_page_v3/preview_04.png" loading="lazy" alt=""><span>Moss</span></button>
-<button class="thumb" data-index="4" aria-pressed="false"><img src="../zblend_product_page_v3/preview_05.png" loading="lazy" alt=""><span>Layer Debug</span></button>
-<button class="thumb" data-index="5" aria-pressed="false"><img src="../zblend_product_page_v3/preview_06.png" loading="lazy" alt=""><span>Mobile Preview</span></button>
+<img id="mainShot" src="preview_combined_v5.webp" alt="Snow + Moss — マテリアルプレビュー" width="1344" height="756" loading="lazy">
+<div class="image-toolbar"><div><div class="mono" id="shotCounter">05 / 06</div><b id="shotTitle">Snow + Moss</b></div><div class="toolbuttons"><button class="icon-button" id="prev" aria-label="前の画像">‹</button><button class="icon-button" id="next" aria-label="次の画像">›</button><button class="icon-button" id="expand" aria-label="画像を拡大">⤢</button></div></div></div>
+<div class="thumbs" aria-label="マテリアル画像を選択">
+<button class="thumb" data-index="0" aria-pressed="false"><img src="preview_reference_v5.webp" loading="lazy" alt=""><span>Reference</span></button>
+<button class="thumb" data-index="1" aria-pressed="false"><img src="preview_snow_v5.webp" loading="lazy" alt=""><span>Snow</span></button>
+<button class="thumb" data-index="2" aria-pressed="false"><img src="preview_grass_dust_v5.webp" loading="lazy" alt=""><span>Grass + Dust</span></button>
+<button class="thumb" data-index="3" aria-pressed="false"><img src="preview_moss_v5.webp" loading="lazy" alt=""><span>Moss</span></button>
+<button class="thumb" data-index="4" aria-pressed="true"><img src="preview_combined_v5.webp" loading="lazy" alt=""><span>Snow + Moss</span></button>
+<button class="thumb" data-index="5" aria-pressed="false"><img src="preview_wet_v5.webp" loading="lazy" alt=""><span>Wet Rock</span></button>
 </div>
 </div>
 </div>
@@ -125,7 +125,7 @@ dialog{color:var(--text);background:#1a211a;border:1px solid #65745c;padding:0;m
 <section class="purchase" id="purchase"><div class="wrap">
 <div class="buy-panel"><div><div class="eyebrow">Z-Blend / Product information</div><h2 class="big-title">環境制作のための<br>マテリアルブレンドツール。</h2><p>積雪、苔、草、土埃のルック開発を一つのワークフローへ。</p><div class="buy-list"><span>Master Material</span><span>Material Instances</span><span>Debug Views</span><span>QuickStart</span></div></div>
 <div class="buy-price"><div class="price-label">参考価格（旧サンプル）</div><div class="price"><small>¥</small>4,980</div><p class="price-note">販売ページ・決済リンク未設定</p><button class="primary" id="buy">購入情報を確認 <span class="arr" aria-hidden="true">↗</span></button></div></div>
-<p class="sample-notice">このページはデザイン・販売導線のサンプルです。Geminiで生成したアセット・環境コンセプト画像と比較イメージは、既存のビューポート画像と区別しています。商品仕様・価格は旧サンプルに基づく参考情報で、購入・商品提供・対応エンジンや性能を保証するものではありません。</p>
+<p class="sample-notice">このページはデザイン・販売導線のサンプルです。掲載画像はルック開発用のコンセプトイメージで、実際のシェーダー出力ではありません。商品仕様・価格は旧サンプルに基づく参考情報で、購入・商品提供・対応エンジンや性能を保証するものではありません。</p>
 </div></section>
 </main>
 <footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brandmark" aria-hidden="true"></span><span><b>NORTHSLOPE</b><small>ENVIRONMENT TOOLS</small></span></a><p>Z-Blend Surface Shader · Product page concept</p><div class="footer-links"><a href="../zblend_product_page_v3/">旧ページ</a><a href="#top">ページ上部 ↑</a></div></div></footer>
@@ -134,15 +134,14 @@ dialog{color:var(--text);background:#1a211a;border:1px solid #65745c;padding:0;m
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const titles = ["Reference","Snow Accumulation","Grass + Dust","Moss Variant","Layer Debug","Mobile Preview"];
-  const shots = titles.map((title,i)=>({title,src:"../zblend_product_page_v3/preview_0"+(i+1)+".png"}));
+  const shots = [{"title":"Reference","src":"preview_reference_v5.webp"},{"title":"Snow Accumulation","src":"preview_snow_v5.webp"},{"title":"Grass + Dust","src":"preview_grass_dust_v5.webp"},{"title":"Moss Variant","src":"preview_moss_v5.webp"},{"title":"Snow + Moss","src":"preview_combined_v5.webp"},{"title":"Wet Rock","src":"preview_wet_v5.webp"}];
   const thumbs = [...document.querySelectorAll(".thumb")];
-  let index = 0;
+  let index = 4;
   function select(i) {
     index=(i+shots.length)%shots.length;
-    const shot=shots[index]; $("mainShot").src=shot.src; $("mainShot").alt=shot.title+" — ビューポート画像";
+    const shot=shots[index]; $("mainShot").src=shot.src; $("mainShot").alt=shot.title+" — マテリアルプレビュー";
     $("shotTitle").textContent=shot.title;
-    $("shotCounter").textContent=String(index+1).padStart(2,"0")+" / 06";
+    $("shotCounter").textContent=String(index+1).padStart(2,"0")+" / "+String(shots.length).padStart(2,"0");
     thumbs.forEach((b,n)=>b.setAttribute("aria-pressed",String(n===index)));
     if($("lightbox").open){$("lightImg").src=shot.src;$("lightImg").alt=shot.title;$("lightTitle").textContent=shot.title;}
   }
