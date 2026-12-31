@@ -70,14 +70,14 @@ dialog{color:var(--text);background:#1a211a;border:1px solid #65745c;padding:0;m
 </div>
 <div class="gallery-main"><h3 class="gallery-heading">マテリアルバリエーション</h3>
 <div class="gallery-frame">
-<img id="mainShot" src="preview_combined_v5.webp" alt="Snow + Moss — マテリアルプレビュー" width="1344" height="756" loading="lazy">
+<img id="mainShot" src="preview_combined_v6.webp" alt="Snow + Moss — マテリアルプレビュー" width="1344" height="756" loading="lazy">
 <div class="image-toolbar"><div><div class="mono" id="shotCounter">05 / 06</div><b id="shotTitle">Snow + Moss</b></div><div class="toolbuttons"><button class="icon-button" id="prev" aria-label="前の画像">‹</button><button class="icon-button" id="next" aria-label="次の画像">›</button><button class="icon-button" id="expand" aria-label="画像を拡大">⤢</button></div></div></div>
 <div class="thumbs" aria-label="マテリアル画像を選択">
 <button class="thumb" data-index="0" aria-pressed="false"><img src="preview_reference_v5.webp" loading="lazy" alt=""><span>Reference</span></button>
 <button class="thumb" data-index="1" aria-pressed="false"><img src="preview_snow_v5.webp" loading="lazy" alt=""><span>Snow</span></button>
 <button class="thumb" data-index="2" aria-pressed="false"><img src="preview_grass_dust_v5.webp" loading="lazy" alt=""><span>Grass + Dust</span></button>
-<button class="thumb" data-index="3" aria-pressed="false"><img src="preview_moss_v5.webp" loading="lazy" alt=""><span>Moss</span></button>
-<button class="thumb" data-index="4" aria-pressed="true"><img src="preview_combined_v5.webp" loading="lazy" alt=""><span>Snow + Moss</span></button>
+<button class="thumb" data-index="3" aria-pressed="false"><img src="preview_moss_v6.webp" loading="lazy" alt=""><span>Moss</span></button>
+<button class="thumb" data-index="4" aria-pressed="true"><img src="preview_combined_v6.webp" loading="lazy" alt=""><span>Snow + Moss</span></button>
 <button class="thumb" data-index="5" aria-pressed="false"><img src="preview_wet_v5.webp" loading="lazy" alt=""><span>Wet Rock</span></button>
 </div>
 </div>
@@ -134,7 +134,7 @@ dialog{color:var(--text);background:#1a211a;border:1px solid #65745c;padding:0;m
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const shots = [{"title":"Reference","src":"preview_reference_v5.webp"},{"title":"Snow Accumulation","src":"preview_snow_v5.webp"},{"title":"Grass + Dust","src":"preview_grass_dust_v5.webp"},{"title":"Moss Variant","src":"preview_moss_v5.webp"},{"title":"Snow + Moss","src":"preview_combined_v5.webp"},{"title":"Wet Rock","src":"preview_wet_v5.webp"}];
+  const shots = [{"title":"Reference","src":"preview_reference_v5.webp"},{"title":"Snow Accumulation","src":"preview_snow_v5.webp"},{"title":"Grass + Dust","src":"preview_grass_dust_v5.webp"},{"title":"Moss Variant","src":"preview_moss_v6.webp"},{"title":"Snow + Moss","src":"preview_combined_v6.webp"},{"title":"Wet Rock","src":"preview_wet_v5.webp"}];
   const thumbs = [...document.querySelectorAll(".thumb")];
   let index = 4;
   function select(i) {
